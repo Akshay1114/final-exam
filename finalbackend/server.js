@@ -1,13 +1,17 @@
 const express = require('express');
 const jwt = require('jsonwebtoken');
+const cors = require('cors');
 const app = express();
 
 app.use(express.json());
-
+const allowedOrigins = ['http://localhost:5500', 'http://127.0.0.1:5500']
+app.use(cors({
+    origin: allowedOrigins
+}));
 
 const SECRET_KEY = 'wmdd-4950-cloud-security-final-2025';
 
-//Add a function to validate the JWT token using the specified SECRET_KEY, and apply it to protect the /private endpoint.
+//Add a middleware function to validate JWT token using the specified SECRET_KEY, and apply it to protect the /private endpoint.
 
 
 app.get('/private', (req, res) => {
